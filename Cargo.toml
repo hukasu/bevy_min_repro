@@ -3,10 +3,5 @@ name = "bevy_min_repro"
 version = "0.1.0"
 edition = "2024"
 
-[features]
-webgpu = ["bevy/webgpu"]
-
 [dependencies]
-bevy = { git = "https://github.com/bevyengine/bevy", rev = "53ddd5e615ae15ad796b36724ddd67516bec0c84" }
-
-wasm-bindgen = { version = "=0.2.114" }
+bevy = { git = "https://github.com/bevyengine/bevy", rev = "ffa4b0e8d9e6ac2f25f3c2248ff3b2c122d7fade" }
