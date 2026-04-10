@@ -1,5 +1,5 @@
 use bevy::{
-    app::{HierarchyPropagatePlugin, Propagate, PropagateOver},
+    app::{HierarchyPropagatePlugin, Inherited, Propagate, PropagateOver},
     prelude::*,
 };
 
@@ -70,7 +70,18 @@ fn main() {
     world
         .entity_mut(midway_descendant)
         .remove::<Propagate<Tester>>()
-        .insert((PropagateOver::<Tester>::default(), Tester(true)));
+        .insert((
+            PropagateOver::<Tester>::default(),
+            Tester(true),
+            ChildOf(visible_children[3]),
+        ));
+
+    let mut mut_midway_descendant = world.entity_mut(midway_descendant);
+    let mut midway_tester = mut_midway_descendant
+        .get_mut::<Inherited<Tester>>()
+        .unwrap();
+    midway_tester.set_added();
+    midway_tester.set_changed();
 
     for _ in 0..10 {
         app.update();
